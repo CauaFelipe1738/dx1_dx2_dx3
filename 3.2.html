@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2</title>
+</head>
+<body>
+    <h1>Vice-capitão</h1>
+    <p>Escolha três números, o segundo maior é o Vice-capitão</p>
+
+    <form action="">
+        <label for="outA">A:</label>
+        <input type="number" name="" id="outA" required>
+        <br>
+        <label for="outB">B:</label>
+        <input type="number" name="" id="outB" required>
+        <br>
+        <label for="outC">C:</label>
+        <input type="number" name="" id="outC" required>
+    </form>
+
+    <br>
+    <button onclick="verificar()">Verificar</button>
+    <h2 id="output"></h2>
+</body>
+<script>
+    frm = document.querySelector('form');
+    output = document.querySelector('#output');
+
+    function verificar(){
+        let a = parseInt(frm.outA.value);
+        let b = parseInt(frm.outB.value);
+        let c = parseInt(frm.outC.value);
+
+        //lista com a pontuação de cada jogador
+        let score = [a, b, c];
+        let maior = 0;
+        for(let i = 0; i < score.length; i++){
+            if(score[i] > maior){maior = score[i];}
+        }
+        score.splice(score.indexOf(maior), 1);
+        maior = 0;
+
+        for(let i = 0; i < 2; i++){
+            if(score[i] > maior){maior = score[i];}
+        }
+
+        switch(maior){
+            case a:
+                output.innerHTML = 'A';
+                break;
+            case b:
+                output.innerHTML = 'B';
+                break;
+            case c:
+                output.innerHTML = 'C';
+                break;
+        } 
+    }
+</script>
+</html>

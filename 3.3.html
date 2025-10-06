@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.2</title>
+</head>
+<body>
+    <h1>Zero ou um</h1>
+    <p>Escolha três números, o único diferente é o selecionado</p>
+
+    <form action="">
+        <label for="outA">A:</label>
+        <input type="number" name="" id="outA" max="1" step="1" required>
+        <br>
+        <label for="outB">B:</label>
+        <input type="number" name="" id="outB" max="1" step="1" required>
+        <br>
+        <label for="outC">C:</label>
+        <input type="number" name="" id="outC" max="1" step="1" required>
+    </form>
+
+    <br>
+    <button onclick="verificar()">Verificar</button>
+    <h2 id="output"></h2>
+</body>
+<script>
+    frm = document.querySelector('form');
+    output = document.querySelector('#output');
+
+    function verificar(){
+        let a = parseInt(frm.outA.value);
+        let b = parseInt(frm.outB.value);
+        let c = parseInt(frm.outC.value);
+
+        let list = [a, b, c];
+
+        if(list[0] == list[1] && list[0] != list[2]){
+            output.innerHTML = 'c';
+        }else if(list[0] == list[2] && list[1] != list[2]){
+            output.innerHTML = 'b';
+        }else if(list[2] == list[1] && list[0] != list[2]){
+            output.innerHTML = 'a';
+        }else{output.innerHTML = 'Empate';}
+    }
+</script>
+</html>

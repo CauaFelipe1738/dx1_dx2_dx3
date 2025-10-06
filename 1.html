@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dx1</title>
+</head>
+<body>
+    <h1>Qual palavra é maior?</h1>
+    <p>Aldo e Jucemira estão jogando um jogo, ganha quem tem a maior palavra.<br>O tema é <b>cidades</b></p>
+
+    <form action="" id="frm">
+        <label for="Aldo">Palavra de Aldo</label>
+        <input type="text" name="Aldo" id="Aldo" required>
+        <br>
+        <label for="Jucemira">Palavra de Jucemira</label>
+        <input type="text" name="Jucemira" id="Jucemira" required>
+        <br>
+        <input type="submit" value="Verificar resultado">
+    </form>
+
+    <h2 id="output"></h2>
+</body>
+<script>
+    let frm = document.querySelector('form');
+
+    frm.addEventListener("submit", (e)=>{
+        e.preventDefault();
+        const Aldo = frm.Aldo.value.length;
+        const Jucemira = frm.Jucemira.value.length;
+        const resultado = Aldo - Jucemira;
+        const output = document.getElementById('output');
+
+        
+        if(resultado > 0){
+            output.innerHTML = `Vencedor: Aldo = ${Aldo}`
+        }else if(resultado < 0){
+            output.innerHTML = `Vencedor: Jucemira = ${Jucemira}`
+        }else{output.innerHTML = `Empate: Número de letras igual`}
+    })
+</script>
+</html>

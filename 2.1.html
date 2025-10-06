@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2.1</title>
+</head>
+<body>
+    <h1>Maior streaming</h1>
+    <p></p>
+
+    <form action="">
+        <label for="streaming">Número de vezes que foi tocada</label>
+        <input type="text" name="streaming" id="streaming" required>
+        <br>
+        <input type="submit" value="Mostrar qual foi mais tocada">
+    </form>
+
+    <h2 id="output"></h2>
+</body>
+<script>
+    const frm = document.querySelector('form');
+    const output = document.getElementById('output');
+
+    frm.addEventListener("submit", (e)=>{
+        e.preventDefault();
+
+        //Pega o texto, tirando espaço vazio no início e fim
+        let number = String(frm.streaming.value).trim();
+        //split separa a string em pequenos items
+        let stream_array = number.split(" ");
+
+        let quantity = stream_array.length;
+        let maior = 0;
+        
+        //Pega o maior
+        for(let i = 0; i < quantity; i++){
+            if(stream_array[i] > maior){maior = stream_array[i]}
+        }
+
+        
+        output.innerHTML = `A música mais tocada foi a música ${stream_array.indexOf(maior) + 1}, com ${maior} vezes`
+    })
+</script>
+</html>

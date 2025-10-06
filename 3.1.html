@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3.1</title>
+</head>
+<body>
+    <h1>Quadra de tênis</h1>
+    <p>O campo tem 432 de comprimento e 468 de largura. Defina onde a bola para</p>
+
+    <form action="">
+        <label for="outX">Comprimento</label>
+        <input type="number" name="" id="outX" required>
+        <br>
+        <label for="outY">Largura</label>
+        <input type="number" name="" id="outY" required>
+    </form>
+
+    <br>
+    <button onclick="verificar()">Verificar</button>
+    <h2 id="output"></h2>
+</body>
+<script>
+    const frm = document.querySelector('form');
+    const output = document.querySelector('#output');
+
+    function verificar(){
+        let x = Number(frm.outX.value);
+        let y = Number(frm.outY.value);
+
+        if((x > 432) || (y > 468)){output.innerHTML = 'fora';}
+        else{output.innerHTML = 'dentro';}
+    }
+</script>
+</html>
